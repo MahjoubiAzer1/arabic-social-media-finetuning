@@ -1,0 +1,73 @@
+{
+  "input_file": "/home/ubuntu/upload/modeling_progress.csv",
+  "input_sha256": "8dd80e440eef9064ec07b618c45be943d472b854d921a585a19f2caf2b48b9bc",
+  "source_rows": 60000,
+  "analysis_rows": 11590,
+  "excluded_conflicting_text_groups": 20,
+  "analysis_label_counts": {
+    "0": 6433,
+    "1": 5157
+  },
+  "seeds": [
+    13,
+    29,
+    47
+  ],
+  "outer_folds": 5,
+  "inner_validation": "first StratifiedGroupKFold split with n_splits=10 and random_state=seed+100+outer_fold (1-based)",
+  "group_key": "claim_group_id; verified one-to-one with text_normalized in analyzed sample",
+  "text_field": "text_normalized",
+  "classifier": "LinearSVC",
+  "classifier_grid": {
+    "C": [
+      0.1,
+      1.0,
+      2.0,
+      4.0
+    ],
+    "class_weight": [
+      null,
+      "balanced"
+    ],
+    "max_iter": 6000,
+    "random_state": 2026
+  },
+  "feature_specs": {
+    "word_only": "word TF-IDF; 1-2 grams; min_df=2; sublinear_tf; max_features=200000",
+    "char_2_4": "character TF-IDF; 2-4 grams; min_df=2; sublinear_tf; max_features=200000",
+    "char_3_5": "character TF-IDF; 3-5 grams; min_df=2; sublinear_tf; max_features=200000",
+    "char_3_6": "character TF-IDF; 3-6 grams; min_df=2; sublinear_tf; max_features=200000",
+    "word_char_3_5": "FeatureUnion of word 1-2 and character 3-5 TF-IDF branches with settings above"
+  },
+  "selection": "Each representation tunes the same LinearSVC grid on inner training/validation, then refits the selected classifier on inner training only; validation is not added back.",
+  "primary_contrasts": [
+    [
+      "char_3_5",
+      "char_2_4",
+      "char_3_5_vs_char_2_4"
+    ],
+    [
+      "char_3_5",
+      "char_3_6",
+      "char_3_5_vs_char_3_6"
+    ],
+    [
+      "char_3_5",
+      "word_char_3_5",
+      "char_3_5_vs_hybrid"
+    ],
+    [
+      "char_3_5",
+      "word_only",
+      "char_3_5_vs_word_only"
+    ]
+  ],
+  "multiple_testing": "Holm correction across 4 paired contrasts x 3 seeds = 12 group-swap tests",
+  "uncertainty": "paired claim_group_id cluster bootstrap; 1000 resamples per seed/contrast",
+  "permutation": "two-sided paired group-swap randomization; 5000 swaps per seed/contrast",
+  "prediction_privacy": "oof_predictions_private.csv contains original row indices and labels only; no post_id or text. Do not publicly release row-level predictions.",
+  "python": "3.12.3",
+  "scikit_learn": "1.9.1",
+  "numpy": "2.5.4",
+  "pandas": "3.1.0"
+}
