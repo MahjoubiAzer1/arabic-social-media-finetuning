@@ -9,7 +9,7 @@
 ## Selected model
 - **Qwen 2.5 7B** (best validation performance; retained for full pre-labelling).
 - Prompt: `annotate_label_binary.txt`
-- Decoding: temperature = 0, top_p = 1.0, seed = 42 (adjust if your logs differ).
+- Decoding: temperature = 0, top_p = 1.0 (greedy, deterministic output). No random seed applies to the labelling step; the seeds 13, 29 and 47 are used only for the cross-validation splits and model training reported in the paper.
 
 ## Validation
 - Raw agreement with final adjudicated labels: **93.6%**.
