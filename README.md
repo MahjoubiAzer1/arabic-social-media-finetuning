@@ -13,8 +13,8 @@ The paper is page-limited; this repository holds the full experimental detail.
   label name under the study's operational mapping, not independent fact-checking.
 - Labels were pre-labelled locally with Ollama. Four candidates were compared (Llama 3.1 8B, Llama 3.1 70B,
   Jais 13B, Qwen 2.5 7B); **Qwen 2.5 7B** performed best and was retained. Its raw agreement with the final
-  labels was **93.6%**; the remaining **6.4%** were corrected and adjudicated to consensus by Mahjoubi Azer and
-  Samawel Jaballi, so the final labels are 100% human-verified.
+  labels was **93.6%**; the remaining **6.4%** were corrected. Mahjoubi Azer and Samawel Jaballi each reviewed every post independently;
+  posts where their labels differed were resolved jointly, so the final labels are 100% human-verified.
 - Twenty exact-text groups (74 rows) with conflicting labels are excluded from the modeling sample.
 - Details: [`DATASHEET.md`](./DATASHEET.md), [`annotation_guidelines.md`](./annotation_guidelines.md), [`prompts/`](./prompts/).
 

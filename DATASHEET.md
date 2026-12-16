@@ -27,6 +27,7 @@
   - Prompt, output schema, and settings: `prompts/annotate_label_binary.txt` and `prompts/README.md`.
 - **Step 2 — Full human verification and adjudication:**
   - Validators: **Mahjoubi Azer** (`mahjoubiazer@gmail.com`) and **Samawel Jaballi** (`samawel.jaballi@u-bordeaux.fr`).
+  - Procedure: both authors independently reviewed every pre-labelled post; a script flagged the posts where their two labels differed, and these were resolved jointly (the separate pre-reconciliation label files were not retained, so inter-annotator agreement cannot be reported).
   - Raw agreement between Qwen 2.5 7B outputs and final adjudicated labels: **93.6%**.
   - The remaining **6.4%** erroneous or uncertain outputs were corrected and adjudicated to consensus by both validators.
   - Final released `label_binary` reflects **100% human-verified/adjudicated labels**.
@@ -36,7 +37,7 @@
 ## Uses & Limitations
 - **Intended use:** Grouped cross-validation benchmarking (five-fold `StratifiedGroupKFold`, seeds 13, 29, 47), source-tag transfer between `CTAB` and `TD_Multi`, and subgroup analysis by script/language/topic/source.
 - **Limitations:**
-  - Labels are LLM-assisted (Qwen 2.5 7B via Ollama) and author-verified, not independent multi-party human ground truth.
+  - Labels are LLM-assisted (Qwen 2.5 7B via Ollama) and double-checked independently by both authors with joint resolution of disagreements; no inter-annotator agreement statistic is available.
   - `TD_Multi` and `CTAB` dominate; small-source subgroups are descriptive only.
   - Exact-text grouping controls duplicate normalized strings, not paraphrase or semantic-claim equivalence.
   - The endpoint is agreement with the file-supplied human-verified `label_binary`, not independent factual verification.

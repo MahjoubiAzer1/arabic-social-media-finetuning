@@ -24,6 +24,7 @@ Assign one binary label to each social-media record:
 
 ## Validation
 - Pre-labelling: Qwen 2.5 7B via Ollama (selected among Llama 3.1 8B, Llama 3.1 70B, Jais 13B, Qwen 2.5 7B).
+- Procedure: both authors independently reviewed every pre-labelled post; a script flagged the posts where their two labels differed, and these were resolved jointly (the separate pre-reconciliation label files were not retained, so inter-annotator agreement cannot be reported).
 - Raw agreement with final labels: 93.6%; remaining 6.4% corrected/adjudicated by Mahjoubi Azer and Samawel Jaballi.
 - Final labels: 100% human-verified/adjudicated.
 
