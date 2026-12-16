@@ -3,8 +3,20 @@
 Code, fold definitions, predictions and result tables for the paper of the same title.
 The paper is page-limited; this repository holds the full experimental detail.
 
-> **Status:** code and results are complete. Sections marked **[TO FILL]** in `DATASHEET.md`
-> must be completed by the authors before the repository is made public.
+**Authors / contact:** Mahjoubi Azer (mahjoubiazer@gmail.com) · Samawel Jaballi, LaBRI, University of Bordeaux (samawel.jaballi@u-bordeaux.fr)
+
+## Dataset and labels
+
+- Raw merged dataset provided by **Samawel Jaballi** (LaBRI, University of Bordeaux).
+- `label_binary`: `0` = reliable / positive / satisfied statement (non-complaint); `1` = misinformation /
+  negative complaint / accusation / dissatisfaction statement. The term "misinformation" is the dataset's
+  label name under the study's operational mapping, not independent fact-checking.
+- Labels were pre-labelled locally with Ollama. Four candidates were compared (Llama 3.1 8B, Llama 3.1 70B,
+  Jais 13B, Qwen 2.5 7B); **Qwen 2.5 7B** performed best and was retained. Its raw agreement with the final
+  labels was **93.6%**; the remaining **6.4%** were corrected and adjudicated to consensus by Mahjoubi Azer and
+  Samawel Jaballi, so the final labels are 100% human-verified.
+- Twenty exact-text groups (74 rows) with conflicting labels are excluded from the modeling sample.
+- Details: [`DATASHEET.md`](./DATASHEET.md), [`annotation_guidelines.md`](./annotation_guidelines.md), [`prompts/`](./prompts/).
 
 ---
 
@@ -50,6 +62,9 @@ exactly as their scores do (XLM-R 1.44 subwords/word … CAMeLBERT-DA 3.28).
 ```
 README.md                      this file
 DATASHEET.md                   dataset documentation (provenance, labels, permissions)
+annotation_guidelines.md       label definitions, validation and conflict rules
+prompts/                       Ollama pre-labelling prompt and model-selection notes
+LICENSE, LICENSE-DATA          MIT (code) and CC-BY-4.0 (metadata, splits, predictions)
 requirements.txt               Python packages and versions
 data/                          place modeling_progress.csv here (see data/README.md)
 folds/grouped_folds.csv        exact fold assignment of every post, for all three seeds
@@ -150,10 +165,17 @@ limitations section and `DATASHEET.md`.
 
 ## 7. Citation
 
-```
-[TO FILL: BibTeX entry once the paper is accepted]
+```bibtex
+@misc{azer2026beyondfrozen,
+  title        = {Beyond Frozen Encoders: Fine-Tuning Arabic and Multilingual Transformers on Tunisian Arabic and Arabizi Social Media},
+  author       = {Azer, Mahjoubi and Jaballi, Samawel},
+  year         = {2026},
+  howpublished = {GitHub repository},
+  url          = {https://github.com/MahjoubiAzer1/arabic-social-media-finetuning},
+  note         = {Dataset provided by LaBRI; binary labels pre-labelled with Qwen 2.5 7B via Ollama and human-verified/adjudicated by the authors}
+}
 ```
 
 ## 8. License
 
-Code: [TO FILL, e.g. MIT]. Data: see `DATASHEET.md`; the source corpora keep their own licences.
+Code: MIT ([`LICENSE`](./LICENSE)). Dataset metadata, derived splits and predictions: CC-BY-4.0 ([`LICENSE-DATA`](./LICENSE-DATA)). Raw text remains subject to each original source licence.

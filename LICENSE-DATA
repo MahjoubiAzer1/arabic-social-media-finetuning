@@ -1,0 +1,8 @@
+Dataset metadata, derived splits (folds/), out-of-fold predictions (predictions/) and result
+tables (results/) in this repository are licensed under the Creative Commons Attribution 4.0
+International License (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/legalcode
+
+Copyright (c) 2026 Mahjoubi Azer and Samawel Jaballi.
+
+Raw post text is NOT included and remains subject to the terms of each original source release
+(CTAB, TD_Multi, TSAC, TUNIZI, CSTA, TArC, PoliTun, BOUTEF, hatetune.tn, bully.tn).

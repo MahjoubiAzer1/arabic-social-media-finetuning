@@ -1,77 +1,52 @@
-# Datasheet: `modeling_progress.csv`
+# Datasheet for `modeling_progress.csv`
 
-Structured after *Datasheets for Datasets* (Gebru et al.). Facts that can be read from the
-file itself are filled in. Items marked **[TO FILL]** need information that only the data
-owners or annotators have; reviewers will look for them.
+## Motivation
+- **Purpose:** Comparative benchmark of Arabic, Tunisian Arabic, and Arabizi social-media classifiers under grouped five-fold cross-validation.
+- **Target (`label_binary`):** File-supplied binary label mapped as:
+  - `0` = reliable / positive / satisfied statement (non-complaint);
+  - `1` = misinformation / negative complaint / accusation / dissatisfaction statement.
+  - Records with empty `label_binary` (`not_applicable`, `ambiguous`) are excluded from the binary modeling sample.
+- **Scope:** The endpoint is prediction of the **file-supplied `label_binary`**. It is not independent external fact-checking. The term “misinformation” refers only to the dataset label name and the study’s operational mapping.
 
----
+## Composition
+- **Original file:** 60,000 rows across 10 recorded `source_dataset` tags (`CTAB`, `TD_Multi`, `TSAC`, `TUNIZI`, `CSTA`, `TArC`, `PoliTun`, `BOUTEF`, `hatetune.tn`, `bully.tn`).
+- **Binary analysis subset:** 11,590 rows (6,433 `label_binary = 0`; 5,157 `label_binary = 1`) after:
+  - requiring populated `label_binary` and nonempty `text_original` and `text_normalized` (11,664 rows);
+  - excluding 20 `text_normalized` groups (74 rows) that contained conflicting binary labels.
+- **Recorded language/script:** ~62.5% Latin/Arabizi, ~35.8% Arabic-script, ~1.7% mixed.
+- **Source concentration:** `CTAB` (5,906) and `TD_Multi` (5,421) account for 97.73% of the binary subset. `TD_Multi` is dominated by consumer/service/app reviews (e.g., Jumia, Orange, BT, BIAT) with both positive and complaint/negative texts.
 
-## 1. Motivation
+## Collection Process & Provenance
+- **Raw merged file provider:** Samawel Jaballi, LaBRI laboratory, University of Bordeaux (`samawel.jaballi@u-bordeaux.fr`).
+- **Source-tag caveat:** Recorded `source_dataset` values are metadata from the supplied CSV and do not independently verify original release provenance. Original releases such as TSAC, TUNIZI, and TArC annotate sentiment or morpho-syntax, not veracity; `label_binary` reflects the separate labelling step described below.
 
-- **Purpose.** Binary label prediction on North African, mostly Tunisian, social-media
-  posts, used to compare lexical, neural and Transformer classifiers under grouped evaluation.
-- **Creators / funding.** [TO FILL]
+## Annotation & Label Validation Pipeline
+- **Step 1 — Local model selection (Ollama):**
+  - Candidate models compared: Llama 3.1 8B, Llama 3.1 70B, Jais 13B, Qwen 2.5 7B.
+  - **Qwen 2.5 7B** performed best on the validation sample and was retained for the full pre-labelling pass.
+  - Prompt, output schema, and settings: `prompts/annotate_label_binary.txt` and `prompts/README.md`.
+- **Step 2 — Full human verification and adjudication:**
+  - Validators: **Mahjoubi Azer** (`mahjoubiazer@gmail.com`) and **Samawel Jaballi** (`samawel.jaballi@u-bordeaux.fr`).
+  - Raw agreement between Qwen 2.5 7B outputs and final adjudicated labels: **93.6%**.
+  - The remaining **6.4%** erroneous or uncertain outputs were corrected and adjudicated to consensus by both validators.
+  - Final released `label_binary` reflects **100% human-verified/adjudicated labels**.
+- **Step 3 — Conflict screening:**
+  - 20 exact-text (`text_normalized` / `claim_group_id`) groups covering 74 rows had conflicting binary labels and were excluded from the modeling sample. The original CSV is unchanged.
 
-## 2. Composition
+## Uses & Limitations
+- **Intended use:** Grouped cross-validation benchmarking (five-fold `StratifiedGroupKFold`, seeds 13, 29, 47), source-tag transfer between `CTAB` and `TD_Multi`, and subgroup analysis by script/language/topic/source.
+- **Limitations:**
+  - Labels are LLM-assisted (Qwen 2.5 7B via Ollama) and author-verified, not independent multi-party human ground truth.
+  - `TD_Multi` and `CTAB` dominate; small-source subgroups are descriptive only.
+  - Exact-text grouping controls duplicate normalized strings, not paraphrase or semantic-claim equivalence.
+  - The endpoint is agreement with the file-supplied human-verified `label_binary`, not independent factual verification.
 
-- **File:** `modeling_progress.csv`, 60,000 rows,
-  SHA-256 `8dd80e440eef9064ec07b618c45be943d472b854d921a585a19f2caf2b48b9bc`.
-- **Columns:** `post_id`, `text_original`, `text_normalized`, `language`, `script`,
-  `code_switching`, `topic`, `label`, `label_binary`, `source_dataset`, `claim_group_id`, `split`.
-- **Labels (`label`):** `not_applicable` 41,143 · `ambiguous` 7,193 · `reliable` 6,476 ·
-  `misinformation` 5,188. `label_binary` = 0 (reliable) / 1 (misinformation); empty otherwise.
-- **Analysis sample:** 11,590 posts (6,433 label 0 · 5,157 label 1) after removing 74 rows in
-  20 exact-text groups with conflicting labels.
-- **Script (`language`) in the sample:** latin 7,243 (62.5%) · arabic 4,148 (35.8%) · mixed 199 (1.7%).
-- **Topics in the sample:** commerce 3,118 · technology 3,092 · service 1,982 · security 1,144 ·
-  transport 851 · other 814 · finance 347 · health 103 (others smaller).
+## Distribution & Licences
+- **Code licence:** MIT (`LICENSE`).
+- **Dataset metadata / derived splits:** CC-BY-4.0 (`LICENSE-DATA`).
+- **Original source terms:** Governed by each `source_dataset` release (CTAB, TD_Multi, TSAC, TUNIZI, CSTA, TArC, PoliTun, BOUTEF, hatetune.tn, bully.tn). Where redistribution of raw text is restricted, release IDs/hashes, splits, and derived features only.
 
-| `source_dataset` | Rows in file | Label 0 in sample | Label 1 in sample | Original resource / licence |
-|---|---:|---:|---:|---|
-| CTAB | 13,874 | 3,278 | 2,628 | [TO FILL] |
-| TD_Multi | 10,999 | 3,042 | 2,379 | [TO FILL] |
-| TSAC | 13,564 | 45 | 65 | Medhaffar et al. 2017 (sentiment) · licence [TO FILL] |
-| TUNIZI | 6,381 | 19 | 24 | Fourati et al. 2020 (Arabizi sentiment) · licence [TO FILL] |
-| CSTA | 5,494 | 29 | 27 | [TO FILL] |
-| TArC | 4,352 | 1 | 1 | Gugliotta & Dinarelli 2020 · licence [TO FILL] |
-| PoliTun | 3,000 | 2 | 5 | [TO FILL] |
-| BOUTEF | 2,000 | 15 | 14 | [TO FILL] |
-| hatetune.tn | 168 | 2 | 14 | [TO FILL] |
-| bully.tn | 168 | 0 | 0 | [TO FILL] |
-
-- **Duplicates.** `claim_group_id` maps one-to-one to `text_normalized`; 410 sample rows have
-  exact text present under more than one source tag.
-- **Personal information.** [TO FILL: do posts contain names, handles, phone numbers? How were they handled?]
-
-## 3. Collection and annotation
-
-- **How were posts collected, and when?** [TO FILL]
-- **What does `text_normalized` change relative to `text_original`?** [TO FILL]
-- **Who assigned `label` (number of annotators, native speakers, background)?** [TO FILL]
-- **Annotation guidelines — definition of `reliable`, `misinformation`, `ambiguous`,
-  `not_applicable`, with examples:** [TO FILL]
-- **Were labels assigned per post or inherited from the source corpora? How were source
-  labels mapped (e.g., from sentiment classes)?** [TO FILL]
-- **Was there human review / adjudication? Inter-annotator agreement (e.g., Cohen's κ on a
-  double-annotated subset)?** [TO FILL]
-- **How were `language`, `script`, `topic` and `code_switching` assigned (manual, automatic)?** [TO FILL]
-
-## 4. Known issues
-
-- 20 exact-text groups (74 rows) carry both labels; they are excluded from the analysis, not adjudicated.
-- Two tags (CTAB, TD_Multi) supply 97.73% of the analysis sample.
-- The `split` column in the file is not used; all splits are regenerated (see `folds/`).
-
-## 5. Distribution and permissions
-
-- **Can the text be redistributed?** [TO FILL — depends on each source corpus's licence and
-  platform terms]. If not, release only `post_id`, `claim_group_id`, labels and
-  `folds/grouped_folds.csv`, plus instructions to rebuild the text from the original corpora.
-- **Licence of the released file:** [TO FILL]
-- **Contact for questions / takedown requests:** [TO FILL]
-
-## 6. Intended and prohibited uses
-
-- Intended: research on Arabic / Arabizi text classification and evaluation methodology.
-- Not intended: automated moderation, censorship or content removal without human review;
-  any claim that `label_binary` represents verified factual truth.
+## Maintenance & Contact
+- **Contact 1:** Mahjoubi Azer — `mahjoubiazer@gmail.com`
+- **Contact 2 (data provider, LaBRI):** Samawel Jaballi — `samawel.jaballi@u-bordeaux.fr`
+- **Version:** Current public release reflects the human-verified Qwen 2.5 7B-assisted labels. Earlier unverified label files are deprecated.
