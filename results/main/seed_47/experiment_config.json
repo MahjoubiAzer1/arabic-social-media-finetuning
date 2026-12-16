@@ -1,0 +1,30 @@
+{
+  "input_basename": "modeling_progress.csv",
+  "input_sha256": "8dd80e440eef9064ec07b618c45be943d472b854d921a585a19f2caf2b48b9bc",
+  "clean_rows": 11590,
+  "conflicting_text_groups_removed": 20,
+  "outer_protocol": "5-fold StratifiedGroupKFold, one OOF test prediction per record",
+  "outer_seed": 47,
+  "inner_validation": "10-fold StratifiedGroupKFold; first inner fold as validation; model fitting only on inner training",
+  "source_transfer": "train on CTAB only/test TD_Multi only and reverse; exact normalized-text group overlap removed from source training set",
+  "sparse_models": "char/word/hybrid TF-IDF with tuned LinearSVC/LogisticRegression; word MultinomialNB and ComplementNB",
+  "neural_models": "TextCNN and packed BiLSTM with random train-only embeddings; early stopping on grouped validation; main grouped CV only when --neural-main-only is set",
+  "transformer_models": "frozen MARBERT and XLM-R masked-mean representations with validation-tuned LinearSVC head",
+  "transformer_finetuning": "not run; prior CPU attempt incomplete and no final test result",
+  "metadata_subgroups": [
+    "source_dataset",
+    "language",
+    "script",
+    "code_switching",
+    "topic"
+  ],
+  "max_length": 128,
+  "max_epochs": 5,
+  "patience": 2,
+  "batch_size": 128,
+  "bootstrap_replicates": 1000,
+  "torch_device": "CPU",
+  "python": "3.12.3",
+  "scikit_learn": "1.9.1",
+  "privacy": "No text or raw rows exported; aggregate metrics only"
+}
