@@ -1,0 +1,197 @@
+DATA {"source_rows": 60000, "nonempty_binary_rows": 11664, "conflicting_text_groups": 20, "conflicting_rows_removed": 74, "analysis_rows": 11590, "label_counts": {"0": 6433, "1": 5157}, "source_counts": {"CTAB": 5906, "TD_Multi": 5421, "TSAC": 110, "CSTA": 56, "TUNIZI": 43, "BOUTEF": 29, "hatetune.tn": 16, "PoliTun": 7, "TArC": 2}, "raw_equals_normalized_rows": 11589, "raw_normalized_different_rows": 1, "cross_source_exact_text_rows": 410}
+SPLITS [{"scenario": "grouped_5fold", "split": "fold_1", "source_train": "all", "source_test": "all", "groups_dropped_for_overlap": 0, "n_train": 8344, "n_validation": 928, "n_test": 2318, "train_labels": {"0": 4631, "1": 3713}, "test_labels": {"0": 1287, "1": 1031}}, {"scenario": "grouped_5fold", "split": "fold_2", "source_train": "all", "source_test": "all", "groups_dropped_for_overlap": 0, "n_train": 8344, "n_validation": 928, "n_test": 2318, "train_labels": {"0": 4631, "1": 3713}, "test_labels": {"0": 1287, "1": 1031}}, {"scenario": "grouped_5fold", "split": "fold_3", "source_train": "all", "source_test": "all", "groups_dropped_for_overlap": 0, "n_train": 8344, "n_validation": 928, "n_test": 2318, "train_labels": {"0": 4631, "1": 3713}, "test_labels": {"0": 1287, "1": 1031}}, {"scenario": "grouped_5fold", "split": "fold_4", "source_train": "all", "source_test": "all", "groups_dropped_for_overlap": 0, "n_train": 8344, "n_validation": 928, "n_test": 2318, "train_labels": {"0": 4632, "1": 3712}, "test_labels": {"0": 1286, "1": 1032}}, {"scenario": "grouped_5fold", "split": "fold_5", "source_train": "all", "source_test": "all", "groups_dropped_for_overlap": 0, "n_train": 8344, "n_validation": 928, "n_test": 2318, "train_labels": {"0": 4632, "1": 3712}, "test_labels": {"0": 1286, "1": 1032}}, {"scenario": "source_tag_held_out", "split": "CTAB_to_TD_Multi", "source_train": "CTAB", "source_test": "TD_Multi", "groups_dropped_for_overlap": 103, "rows_dropped_for_overlap": 169, "n_train": 5163, "n_validation": 574, "n_test": 5421, "train_labels": {"0": 2828, "1": 2335}, "test_labels": {"0": 3042, "1": 2379}}, {"scenario": "source_tag_held_out", "split": "TD_Multi_to_CTAB", "source_train": "TD_Multi", "source_test": "CTAB", "groups_dropped_for_overlap": 103, "rows_dropped_for_overlap": 144, "n_train": 4749, "n_validation": 528, "n_test": 5906, "train_labels": {"0": 2634, "1": 2115}, "test_labels": {"0": 3278, "1": 2628}}]
+RESULT 0 majority {"macro_f1": 0.357004160887656, "label1_f1": 0.0, "accuracy": 0.5552200172562554, "seconds": 0.0, "params": {"strategy": "most_frequent"}}
+SPARSE_TUNE 0 char_2_4 vocab 39591 seconds 6.0
+SPARSE_TUNE 0 char_3_5 vocab 81161 seconds 7.3
+SPARSE_TUNE 0 char_4_6 vocab 121904 seconds 8.5
+SPARSE_TUNE 0 word vocab 12570 seconds 1.2
+SPARSE_TUNE 0 hybrid vocab 93731 seconds 8.9
+RESULT 0 char_TFIDF_LinearSVC {"macro_f1": 0.8693581075749753, "label1_f1": 0.8567335243553008, "accuracy": 0.8705780845556514, "seconds": 1.6, "params": {"validation_macro_f1": 0.8749787667742484, "vectorizer": "char_2_4", "classifier": "LinearSVC", "C": 0.1, "class_weight": null}}
+RESULT 0 char_TFIDF_LogisticRegression {"macro_f1": 0.8684424766121546, "label1_f1": 0.8555023923444977, "accuracy": 0.8697152717860225, "seconds": 2.1, "params": {"validation_macro_f1": 0.8769974253256465, "vectorizer": "char_2_4", "classifier": "LogReg", "C": 10.0, "class_weight": null}}
+RESULT 0 word_TFIDF_LinearSVC {"macro_f1": 0.8557627718401766, "label1_f1": 0.8436911487758946, "accuracy": 0.8567730802415876, "seconds": 0.6, "params": {"validation_macro_f1": 0.8705768326998826, "vectorizer": "word", "classifier": "LinearSVC", "C": 1.0, "class_weight": "balanced"}}
+RESULT 0 word_TFIDF_LogisticRegression {"macro_f1": 0.8596419596518016, "label1_f1": 0.8477133427628477, "accuracy": 0.860655737704918, "seconds": 0.6, "params": {"validation_macro_f1": 0.8750782809216957, "vectorizer": "word", "classifier": "LogReg", "C": 10.0, "class_weight": "balanced"}}
+RESULT 0 word_TFIDF_MultinomialNB {"macro_f1": 0.8660121409351658, "label1_f1": 0.8516191396810053, "accuracy": 0.8675582398619499, "seconds": 0.5, "params": {"validation_macro_f1": 0.8589737095385239, "vectorizer": "word", "classifier": "MultinomialNB", "alpha": 0.1}}
+RESULT 0 word_TFIDF_ComplementNB {"macro_f1": 0.8711761027818057, "label1_f1": 0.8570043625787688, "accuracy": 0.8727351164797239, "seconds": 0.5, "params": {"validation_macro_f1": 0.8591184310402655, "vectorizer": "word", "classifier": "ComplementNB", "alpha": 1.0}}
+RESULT 0 wordchar_TFIDF_LinearSVC {"macro_f1": 0.8758373689994311, "label1_f1": 0.8635710866443275, "accuracy": 0.8770491803278688, "seconds": 2.9, "params": {"validation_macro_f1": 0.8768876757359632, "vectorizer": "hybrid", "classifier": "LinearSVC", "C": 0.1, "class_weight": null}}
+RESULT 0 wordchar_TFIDF_LogisticRegression {"macro_f1": 0.8732234188731033, "label1_f1": 0.8606988989947343, "accuracy": 0.8744607420189818, "seconds": 3.4, "params": {"validation_macro_f1": 0.8757697456492637, "vectorizer": "hybrid", "classifier": "LogReg", "C": 10.0, "class_weight": null}}
+RESULT 1 majority {"macro_f1": 0.357004160887656, "label1_f1": 0.0, "accuracy": 0.5552200172562554, "seconds": 0.0, "params": {"strategy": "most_frequent"}}
+SPARSE_TUNE 1 char_2_4 vocab 39937 seconds 6.0
+SPARSE_TUNE 1 char_3_5 vocab 82037 seconds 7.3
+SPARSE_TUNE 1 char_4_6 vocab 123154 seconds 8.3
+SPARSE_TUNE 1 word vocab 12592 seconds 1.2
+SPARSE_TUNE 1 hybrid vocab 94629 seconds 9.7
+RESULT 1 char_TFIDF_LinearSVC {"macro_f1": 0.8862915982418856, "label1_f1": 0.873046875, "accuracy": 0.8878343399482312, "seconds": 2.4, "params": {"validation_macro_f1": 0.8919355085342859, "vectorizer": "char_3_5", "classifier": "LinearSVC", "C": 0.1, "class_weight": null}}
+RESULT 1 char_TFIDF_LogisticRegression {"macro_f1": 0.8813702685956539, "label1_f1": 0.8670917116233448, "accuracy": 0.8830888697152718, "seconds": 2.5, "params": {"validation_macro_f1": 0.891988360814743, "vectorizer": "char_3_5", "classifier": "LogReg", "C": 1.0, "class_weight": null}}
+RESULT 1 word_TFIDF_LinearSVC {"macro_f1": 0.8732305626913652, "label1_f1": 0.8631677600749765, "accuracy": 0.8740293356341674, "seconds": 0.5, "params": {"validation_macro_f1": 0.8860690671203326, "vectorizer": "word", "classifier": "LinearSVC", "C": 0.1, "class_weight": "balanced"}}
+RESULT 1 word_TFIDF_LogisticRegression {"macro_f1": 0.8706257112398179, "label1_f1": 0.8603561387066542, "accuracy": 0.8714408973252804, "seconds": 0.5, "params": {"validation_macro_f1": 0.8827493261455526, "vectorizer": "word", "classifier": "LogReg", "C": 1.0, "class_weight": "balanced"}}
+RESULT 1 word_TFIDF_MultinomialNB {"macro_f1": 0.8730929584356879, "label1_f1": 0.8579823702252694, "accuracy": 0.8748921484037964, "seconds": 0.5, "params": {"validation_macro_f1": 0.872223693269078, "vectorizer": "word", "classifier": "MultinomialNB", "alpha": 0.1}}
+RESULT 1 word_TFIDF_ComplementNB {"macro_f1": 0.8708729393396704, "label1_f1": 0.8572806171648988, "accuracy": 0.8723037100949094, "seconds": 0.5, "params": {"validation_macro_f1": 0.8725871580303676, "vectorizer": "word", "classifier": "ComplementNB", "alpha": 0.1}}
+RESULT 1 wordchar_TFIDF_LinearSVC {"macro_f1": 0.8855537297232106, "label1_f1": 0.8728155339805825, "accuracy": 0.8869715271786023, "seconds": 3.0, "params": {"validation_macro_f1": 0.8973161314624729, "vectorizer": "hybrid", "classifier": "LinearSVC", "C": 0.1, "class_weight": null}}
+RESULT 1 wordchar_TFIDF_LogisticRegression {"macro_f1": 0.8859345526121545, "label1_f1": 0.872992700729927, "accuracy": 0.8874029335634167, "seconds": 3.2, "params": {"validation_macro_f1": 0.8984342177267031, "vectorizer": "hybrid", "classifier": "LogReg", "C": 1.0, "class_weight": null}}
+RESULT 2 majority {"macro_f1": 0.357004160887656, "label1_f1": 0.0, "accuracy": 0.5552200172562554, "seconds": 0.0, "params": {"strategy": "most_frequent"}}
+SPARSE_TUNE 2 char_2_4 vocab 39863 seconds 6.0
+SPARSE_TUNE 2 char_3_5 vocab 81834 seconds 7.0
+SPARSE_TUNE 2 char_4_6 vocab 122461 seconds 8.2
+SPARSE_TUNE 2 word vocab 12501 seconds 1.2
+SPARSE_TUNE 2 hybrid vocab 94335 seconds 8.9
+RESULT 2 char_TFIDF_LinearSVC {"macro_f1": 0.8713265520448885, "label1_f1": 0.8601134215500945, "accuracy": 0.8723037100949094, "seconds": 2.4, "params": {"validation_macro_f1": 0.8853861454151517, "vectorizer": "char_3_5", "classifier": "LinearSVC", "C": 1.0, "class_weight": "balanced"}}
+RESULT 2 char_TFIDF_LogisticRegression {"macro_f1": 0.8672925592621004, "label1_f1": 0.8576744186046512, "accuracy": 0.8679896462467644, "seconds": 3.8, "params": {"validation_macro_f1": 0.8834771445234986, "vectorizer": "char_4_6", "classifier": "LogReg", "C": 10.0, "class_weight": "balanced"}}
+RESULT 2 word_TFIDF_LinearSVC {"macro_f1": 0.8764679516582667, "label1_f1": 0.8679944418712366, "accuracy": 0.8770491803278688, "seconds": 0.5, "params": {"validation_macro_f1": 0.8796836509788668, "vectorizer": "word", "classifier": "LinearSVC", "C": 0.1, "class_weight": "balanced"}}
+RESULT 2 word_TFIDF_LogisticRegression {"macro_f1": 0.8738521802893962, "label1_f1": 0.8650904033379694, "accuracy": 0.8744607420189818, "seconds": 0.5, "params": {"validation_macro_f1": 0.8774321817665409, "vectorizer": "word", "classifier": "LogReg", "C": 1.0, "class_weight": "balanced"}}
+RESULT 2 word_TFIDF_MultinomialNB {"macro_f1": 0.8674656185629468, "label1_f1": 0.8501984126984127, "accuracy": 0.8697152717860225, "seconds": 0.5, "params": {"validation_macro_f1": 0.8724186972598844, "vectorizer": "word", "classifier": "MultinomialNB", "alpha": 1.0}}
+RESULT 2 word_TFIDF_ComplementNB {"macro_f1": 0.8742208325137519, "label1_f1": 0.8603297769156159, "accuracy": 0.8757549611734253, "seconds": 0.5, "params": {"validation_macro_f1": 0.8807112136317912, "vectorizer": "word", "classifier": "ComplementNB", "alpha": 1.0}}
+RESULT 2 wordchar_TFIDF_LinearSVC {"macro_f1": 0.8863746749237591, "label1_f1": 0.878139534883721, "accuracy": 0.8869715271786023, "seconds": 3.0, "params": {"validation_macro_f1": 0.890153446241077, "vectorizer": "hybrid", "classifier": "LinearSVC", "C": 0.1, "class_weight": "balanced"}}
+RESULT 2 wordchar_TFIDF_LogisticRegression {"macro_f1": 0.8850219719273695, "label1_f1": 0.8763415772281848, "accuracy": 0.8856773080241588, "seconds": 3.7, "params": {"validation_macro_f1": 0.8890425796287353, "vectorizer": "hybrid", "classifier": "LogReg", "C": 1.0, "class_weight": "balanced"}}
+RESULT 3 majority {"macro_f1": 0.3568257491675916, "label1_f1": 0.0, "accuracy": 0.5547886108714409, "seconds": 0.0, "params": {"strategy": "most_frequent"}}
+SPARSE_TUNE 3 char_2_4 vocab 40225 seconds 5.8
+SPARSE_TUNE 3 char_3_5 vocab 82614 seconds 7.5
+SPARSE_TUNE 3 char_4_6 vocab 123914 seconds 8.4
+SPARSE_TUNE 3 word vocab 12699 seconds 1.2
+SPARSE_TUNE 3 hybrid vocab 95313 seconds 9.7
+RESULT 3 char_TFIDF_LinearSVC {"macro_f1": 0.86922198931521, "label1_f1": 0.8539325842696629, "accuracy": 0.8710094909404659, "seconds": 1.6, "params": {"validation_macro_f1": 0.8940657969837655, "vectorizer": "char_2_4", "classifier": "LinearSVC", "C": 0.1, "class_weight": null}}
+RESULT 3 char_TFIDF_LogisticRegression {"macro_f1": 0.8702776953406537, "label1_f1": 0.8558951965065502, "accuracy": 0.8718723037100949, "seconds": 2.1, "params": {"validation_macro_f1": 0.8899108861699141, "vectorizer": "char_2_4", "classifier": "LogReg", "C": 10.0, "class_weight": "balanced"}}
+RESULT 3 word_TFIDF_LinearSVC {"macro_f1": 0.8596846743639659, "label1_f1": 0.8436434486117876, "accuracy": 0.8615185504745471, "seconds": 0.5, "params": {"validation_macro_f1": 0.889697376240828, "vectorizer": "word", "classifier": "LinearSVC", "C": 0.1, "class_weight": null}}
+RESULT 3 word_TFIDF_LogisticRegression {"macro_f1": 0.8579076866782915, "label1_f1": 0.841540711847879, "accuracy": 0.859792924935289, "seconds": 0.5, "params": {"validation_macro_f1": 0.8918815866122968, "vectorizer": "word", "classifier": "LogReg", "C": 1.0, "class_weight": null}}
+RESULT 3 word_TFIDF_MultinomialNB {"macro_f1": 0.8530096130060939, "label1_f1": 0.8308786185881158, "accuracy": 0.8563416738567731, "seconds": 0.5, "params": {"validation_macro_f1": 0.8756001181552128, "vectorizer": "word", "classifier": "MultinomialNB", "alpha": 1.0}}
+RESULT 3 word_TFIDF_ComplementNB {"macro_f1": 0.8507091109197324, "label1_f1": 0.8293910417715148, "accuracy": 0.8537532355478861, "seconds": 0.5, "params": {"validation_macro_f1": 0.8771163195429695, "vectorizer": "word", "classifier": "ComplementNB", "alpha": 5.0}}
+RESULT 3 wordchar_TFIDF_LinearSVC {"macro_f1": 0.8754947896200616, "label1_f1": 0.861583292860612, "accuracy": 0.8770491803278688, "seconds": 2.9, "params": {"validation_macro_f1": 0.8928355957767722, "vectorizer": "hybrid", "classifier": "LinearSVC", "C": 0.1, "class_weight": null}}
+RESULT 3 wordchar_TFIDF_LogisticRegression {"macro_f1": 0.8719999065216772, "label1_f1": 0.8576979116075765, "accuracy": 0.8735979292493529, "seconds": 3.6, "params": {"validation_macro_f1": 0.8941704141316169, "vectorizer": "hybrid", "classifier": "LogReg", "C": 10.0, "class_weight": "balanced"}}
+RESULT 4 majority {"macro_f1": 0.3568257491675916, "label1_f1": 0.0, "accuracy": 0.5547886108714409, "seconds": 0.0, "params": {"strategy": "most_frequent"}}
+SPARSE_TUNE 4 char_2_4 vocab 40285 seconds 5.9
+SPARSE_TUNE 4 char_3_5 vocab 82958 seconds 7.1
+SPARSE_TUNE 4 char_4_6 vocab 124581 seconds 8.2
+SPARSE_TUNE 4 word vocab 12742 seconds 1.2
+SPARSE_TUNE 4 hybrid vocab 95700 seconds 9.7
+RESULT 4 char_TFIDF_LinearSVC {"macro_f1": 0.88042593408414, "label1_f1": 0.8676328502415459, "accuracy": 0.8817946505608283, "seconds": 2.4, "params": {"validation_macro_f1": 0.9041029615538176, "vectorizer": "char_3_5", "classifier": "LinearSVC", "C": 0.1, "class_weight": null}}
+RESULT 4 char_TFIDF_LogisticRegression {"macro_f1": 0.8804920821290945, "label1_f1": 0.8680154142581888, "accuracy": 0.8817946505608283, "seconds": 2.6, "params": {"validation_macro_f1": 0.9041029615538176, "vectorizer": "char_3_5", "classifier": "LogReg", "C": 1.0, "class_weight": null}}
+RESULT 4 word_TFIDF_LinearSVC {"macro_f1": 0.8752199674740038, "label1_f1": 0.8584247258225324, "accuracy": 0.8774805867126834, "seconds": 0.5, "params": {"validation_macro_f1": 0.8920401465129151, "vectorizer": "word", "classifier": "LinearSVC", "C": 0.1, "class_weight": null}}
+RESULT 4 word_TFIDF_LogisticRegression {"macro_f1": 0.8743412348505814, "label1_f1": 0.8574277168494516, "accuracy": 0.8766177739430544, "seconds": 0.5, "params": {"validation_macro_f1": 0.8908168499719983, "vectorizer": "word", "classifier": "LogReg", "C": 1.0, "class_weight": null}}
+RESULT 4 word_TFIDF_MultinomialNB {"macro_f1": 0.8722784003605162, "label1_f1": 0.8555831265508684, "accuracy": 0.8744607420189818, "seconds": 0.5, "params": {"validation_macro_f1": 0.8854971250894554, "vectorizer": "word", "classifier": "MultinomialNB", "alpha": 0.1}}
+RESULT 4 word_TFIDF_ComplementNB {"macro_f1": 0.8722784003605162, "label1_f1": 0.8555831265508684, "accuracy": 0.8744607420189818, "seconds": 0.5, "params": {"validation_macro_f1": 0.8875131658693592, "vectorizer": "word", "classifier": "ComplementNB", "alpha": 1.0}}
+RESULT 4 wordchar_TFIDF_LinearSVC {"macro_f1": 0.8871662782554095, "label1_f1": 0.8740234375, "accuracy": 0.8886971527178602, "seconds": 2.9, "params": {"validation_macro_f1": 0.9020963937900606, "vectorizer": "hybrid", "classifier": "LinearSVC", "C": 0.1, "class_weight": null}}
+RESULT 4 wordchar_TFIDF_LogisticRegression {"macro_f1": 0.88692385916328, "label1_f1": 0.8767772511848341, "accuracy": 0.8878343399482312, "seconds": 3.2, "params": {"validation_macro_f1": 0.9023272131914396, "vectorizer": "hybrid", "classifier": "LogReg", "C": 1.0, "class_weight": "balanced"}}
+RESULT 5 majority {"macro_f1": 0.35944700460829493, "label1_f1": 0.0, "accuracy": 0.5611510791366906, "seconds": 0.0, "params": {"strategy": "most_frequent"}}
+SPARSE_TUNE 5 char_2_4 vocab 31527 seconds 3.3
+SPARSE_TUNE 5 char_3_5 vocab 60517 seconds 4.1
+SPARSE_TUNE 5 char_4_6 vocab 85269 seconds 4.7
+SPARSE_TUNE 5 word vocab 7979 seconds 0.7
+SPARSE_TUNE 5 hybrid vocab 68496 seconds 5.1
+RESULT 5 char_TFIDF_LinearSVC {"macro_f1": 0.8733834426675466, "label1_f1": 0.8585753081261751, "accuracy": 0.8751152923814794, "seconds": 2.2, "params": {"validation_macro_f1": 0.8751604375541812, "vectorizer": "char_3_5", "classifier": "LinearSVC", "C": 0.1, "class_weight": null}}
+RESULT 5 char_TFIDF_LogisticRegression {"macro_f1": 0.8682039177711877, "label1_f1": 0.8530331457160726, "accuracy": 0.8699501936912009, "seconds": 2.4, "params": {"validation_macro_f1": 0.8750747179111478, "vectorizer": "char_3_5", "classifier": "LogReg", "C": 10.0, "class_weight": null}}
+RESULT 5 word_TFIDF_LinearSVC {"macro_f1": 0.8656356378588971, "label1_f1": 0.8481120067882902, "accuracy": 0.8679210477771628, "seconds": 0.4, "params": {"validation_macro_f1": 0.8677447796821574, "vectorizer": "word", "classifier": "LinearSVC", "C": 0.1, "class_weight": null}}
+RESULT 5 word_TFIDF_LogisticRegression {"macro_f1": 0.865193865913912, "label1_f1": 0.8473639455782312, "accuracy": 0.8675521121564287, "seconds": 0.4, "params": {"validation_macro_f1": 0.8677447796821574, "vectorizer": "word", "classifier": "LogReg", "C": 1.0, "class_weight": null}}
+RESULT 5 word_TFIDF_MultinomialNB {"macro_f1": 0.8628541888530308, "label1_f1": 0.8450942996397541, "accuracy": 0.8651540306216565, "seconds": 0.4, "params": {"validation_macro_f1": 0.8709576089801826, "vectorizer": "word", "classifier": "MultinomialNB", "alpha": 0.1}}
+RESULT 5 word_TFIDF_ComplementNB {"macro_f1": 0.8618596660723866, "label1_f1": 0.8460095853302771, "accuracy": 0.8636782881387198, "seconds": 0.4, "params": {"validation_macro_f1": 0.8802243798254551, "vectorizer": "word", "classifier": "ComplementNB", "alpha": 0.1}}
+RESULT 5 wordchar_TFIDF_LinearSVC {"macro_f1": 0.8769519300257186, "label1_f1": 0.8652395514780836, "accuracy": 0.8780667773473528, "seconds": 2.6, "params": {"validation_macro_f1": 0.8790475521528411, "vectorizer": "hybrid", "classifier": "LinearSVC", "C": 0.1, "class_weight": "balanced"}}
+RESULT 5 wordchar_TFIDF_LogisticRegression {"macro_f1": 0.8702658895210309, "label1_f1": 0.8553563984993747, "accuracy": 0.8719793396052389, "seconds": 2.9, "params": {"validation_macro_f1": 0.8820288654733968, "vectorizer": "hybrid", "classifier": "LogReg", "C": 10.0, "class_weight": null}}
+RESULT 6 majority {"macro_f1": 0.35692508710801396, "label1_f1": 0.0, "accuracy": 0.5550287842871656, "seconds": 0.0, "params": {"strategy": "most_frequent"}}
+SPARSE_TUNE 6 char_2_4 vocab 30127 seconds 3.0
+SPARSE_TUNE 6 char_3_5 vocab 57292 seconds 3.8
+SPARSE_TUNE 6 char_4_6 vocab 80272 seconds 4.3
+SPARSE_TUNE 6 word vocab 7427 seconds 0.6
+SPARSE_TUNE 6 hybrid vocab 64719 seconds 4.6
+RESULT 6 char_TFIDF_LinearSVC {"macro_f1": 0.868355741976095, "label1_f1": 0.8523515805705474, "accuracy": 0.8703013884185574, "seconds": 1.6, "params": {"validation_macro_f1": 0.8807118807118808, "vectorizer": "char_2_4", "classifier": "LinearSVC", "C": 0.1, "class_weight": null}}
+RESULT 6 char_TFIDF_LogisticRegression {"macro_f1": 0.8701684316277004, "label1_f1": 0.8588911552011868, "accuracy": 0.8711479850998984, "seconds": 2.3, "params": {"validation_macro_f1": 0.8795581190732231, "vectorizer": "char_3_5", "classifier": "LogReg", "C": 1.0, "class_weight": "balanced"}}
+RESULT 6 word_TFIDF_LinearSVC {"macro_f1": 0.8604166917110883, "label1_f1": 0.8419820522824815, "accuracy": 0.8628513376227566, "seconds": 0.4, "params": {"validation_macro_f1": 0.8780890949405362, "vectorizer": "word", "classifier": "LinearSVC", "C": 0.1, "class_weight": null}}
+RESULT 6 word_TFIDF_LogisticRegression {"macro_f1": 0.8596501410130307, "label1_f1": 0.8408290965975753, "accuracy": 0.8621740602776837, "seconds": 0.4, "params": {"validation_macro_f1": 0.8740749166186621, "vectorizer": "word", "classifier": "LogReg", "C": 1.0, "class_weight": null}}
+RESULT 6 word_TFIDF_MultinomialNB {"macro_f1": 0.8562894064789768, "label1_f1": 0.8386723272867619, "accuracy": 0.8584490348797833, "seconds": 0.4, "params": {"validation_macro_f1": 0.85734106410013, "vectorizer": "word", "classifier": "MultinomialNB", "alpha": 0.1}}
+RESULT 6 word_TFIDF_ComplementNB {"macro_f1": 0.8530668184585359, "label1_f1": 0.8314472900536033, "accuracy": 0.8562478835082966, "seconds": 0.4, "params": {"validation_macro_f1": 0.8543555416613031, "vectorizer": "word", "classifier": "ComplementNB", "alpha": 5.0}}
+RESULT 6 wordchar_TFIDF_LinearSVC {"macro_f1": 0.8744171857323277, "label1_f1": 0.862488306828812, "accuracy": 0.8755502878428717, "seconds": 2.6, "params": {"validation_macro_f1": 0.8851624690069164, "vectorizer": "hybrid", "classifier": "LinearSVC", "C": 0.1, "class_weight": "balanced"}}
+RESULT 6 wordchar_TFIDF_LogisticRegression {"macro_f1": 0.8737305710559511, "label1_f1": 0.8585722532230132, "accuracy": 0.8755502878428717, "seconds": 2.6, "params": {"validation_macro_f1": 0.8861998297673365, "vectorizer": "hybrid", "classifier": "LogReg", "C": 1.0, "class_weight": null}}
+NEURAL_EPOCH 0 TextCNN 1 val_macro_f1 0.76173
+NEURAL_EPOCH 0 TextCNN 2 val_macro_f1 0.79409
+NEURAL_EPOCH 0 TextCNN 3 val_macro_f1 0.82216
+NEURAL_EPOCH 0 TextCNN 4 val_macro_f1 0.82977
+NEURAL_EPOCH 0 TextCNN 5 val_macro_f1 0.83299
+RESULT 0 TextCNN_random_embeddings {"macro_f1": 0.8424372840618897, "label1_f1": 0.8276190476190476, "accuracy": 0.8438308886971527, "seconds": 44.8, "params": {"embedding_dim": 100, "max_length": 128, "vocab_min_freq": 2, "vocab_cap": 30000, "padding_handling": "right-padded sequences with global max pooling", "optimizer": "AdamW", "lr": 0.001, "weight_decay": 0.0001, "batch_size": 128, "max_epochs": 5, "early_stop_patience": 2, "best_epoch": 5, "validation_macro_f1": 0.8329912404620783, "class_weighting": "none; training split label share is near-balanced"}}
+NEURAL_EPOCH 0 BiLSTM 1 val_macro_f1 0.77689
+NEURAL_EPOCH 0 BiLSTM 2 val_macro_f1 0.80571
+NEURAL_EPOCH 0 BiLSTM 3 val_macro_f1 0.83202
+NEURAL_EPOCH 0 BiLSTM 4 val_macro_f1 0.83781
+NEURAL_EPOCH 0 BiLSTM 5 val_macro_f1 0.8341
+RESULT 0 BiLSTM_random_embeddings {"macro_f1": 0.8423240674005925, "label1_f1": 0.8248423095584667, "accuracy": 0.8442622950819673, "seconds": 35.7, "params": {"embedding_dim": 100, "max_length": 128, "vocab_min_freq": 2, "vocab_cap": 30000, "padding_handling": "packed variable-length sequences; masked mean pooling", "optimizer": "AdamW", "lr": 0.001, "weight_decay": 0.0001, "batch_size": 128, "max_epochs": 5, "early_stop_patience": 2, "best_epoch": 4, "validation_macro_f1": 0.8378107643674453, "class_weighting": "none; training split label share is near-balanced"}}
+NEURAL_EPOCH 1 TextCNN 1 val_macro_f1 0.79858
+NEURAL_EPOCH 1 TextCNN 2 val_macro_f1 0.81407
+NEURAL_EPOCH 1 TextCNN 3 val_macro_f1 0.83501
+NEURAL_EPOCH 1 TextCNN 4 val_macro_f1 0.83044
+NEURAL_EPOCH 1 TextCNN 5 val_macro_f1 0.84454
+RESULT 1 TextCNN_random_embeddings {"macro_f1": 0.8335268418217727, "label1_f1": 0.8218923933209648, "accuracy": 0.8343399482312338, "seconds": 43.9, "params": {"embedding_dim": 100, "max_length": 128, "vocab_min_freq": 2, "vocab_cap": 30000, "padding_handling": "right-padded sequences with global max pooling", "optimizer": "AdamW", "lr": 0.001, "weight_decay": 0.0001, "batch_size": 128, "max_epochs": 5, "early_stop_patience": 2, "best_epoch": 5, "validation_macro_f1": 0.844538814336674, "class_weighting": "none; training split label share is near-balanced"}}
+NEURAL_EPOCH 1 BiLSTM 1 val_macro_f1 0.79018
+NEURAL_EPOCH 1 BiLSTM 2 val_macro_f1 0.83008
+NEURAL_EPOCH 1 BiLSTM 3 val_macro_f1 0.84342
+NEURAL_EPOCH 1 BiLSTM 4 val_macro_f1 0.85323
+NEURAL_EPOCH 1 BiLSTM 5 val_macro_f1 0.85958
+RESULT 1 BiLSTM_random_embeddings {"macro_f1": 0.8550045708144641, "label1_f1": 0.8389912706110573, "accuracy": 0.8567730802415876, "seconds": 36.1, "params": {"embedding_dim": 100, "max_length": 128, "vocab_min_freq": 2, "vocab_cap": 30000, "padding_handling": "packed variable-length sequences; masked mean pooling", "optimizer": "AdamW", "lr": 0.001, "weight_decay": 0.0001, "batch_size": 128, "max_epochs": 5, "early_stop_patience": 2, "best_epoch": 5, "validation_macro_f1": 0.8595811315664459, "class_weighting": "none; training split label share is near-balanced"}}
+NEURAL_EPOCH 2 TextCNN 1 val_macro_f1 0.79399
+NEURAL_EPOCH 2 TextCNN 2 val_macro_f1 0.81505
+NEURAL_EPOCH 2 TextCNN 3 val_macro_f1 0.82249
+NEURAL_EPOCH 2 TextCNN 4 val_macro_f1 0.83802
+NEURAL_EPOCH 2 TextCNN 5 val_macro_f1 0.84593
+RESULT 2 TextCNN_random_embeddings {"macro_f1": 0.8413196759513233, "label1_f1": 0.8274231678486997, "accuracy": 0.8425366695427092, "seconds": 43.4, "params": {"embedding_dim": 100, "max_length": 128, "vocab_min_freq": 2, "vocab_cap": 30000, "padding_handling": "right-padded sequences with global max pooling", "optimizer": "AdamW", "lr": 0.001, "weight_decay": 0.0001, "batch_size": 128, "max_epochs": 5, "early_stop_patience": 2, "best_epoch": 5, "validation_macro_f1": 0.8459348430418825, "class_weighting": "none; training split label share is near-balanced"}}
+NEURAL_EPOCH 2 BiLSTM 1 val_macro_f1 0.79484
+NEURAL_EPOCH 2 BiLSTM 2 val_macro_f1 0.82984
+NEURAL_EPOCH 2 BiLSTM 3 val_macro_f1 0.84075
+NEURAL_EPOCH 2 BiLSTM 4 val_macro_f1 0.84149
+NEURAL_EPOCH 2 BiLSTM 5 val_macro_f1 0.84631
+RESULT 2 BiLSTM_random_embeddings {"macro_f1": 0.845736519121949, "label1_f1": 0.8326261197548326, "accuracy": 0.8468507333908541, "seconds": 35.5, "params": {"embedding_dim": 100, "max_length": 128, "vocab_min_freq": 2, "vocab_cap": 30000, "padding_handling": "packed variable-length sequences; masked mean pooling", "optimizer": "AdamW", "lr": 0.001, "weight_decay": 0.0001, "batch_size": 128, "max_epochs": 5, "early_stop_patience": 2, "best_epoch": 5, "validation_macro_f1": 0.8463112371282959, "class_weighting": "none; training split label share is near-balanced"}}
+NEURAL_EPOCH 3 TextCNN 1 val_macro_f1 0.80355
+NEURAL_EPOCH 3 TextCNN 2 val_macro_f1 0.83031
+NEURAL_EPOCH 3 TextCNN 3 val_macro_f1 0.84648
+NEURAL_EPOCH 3 TextCNN 4 val_macro_f1 0.84994
+NEURAL_EPOCH 3 TextCNN 5 val_macro_f1 0.84691
+RESULT 3 TextCNN_random_embeddings {"macro_f1": 0.8277942920336923, "label1_f1": 0.810187409899087, "accuracy": 0.8295944779982743, "seconds": 43.6, "params": {"embedding_dim": 100, "max_length": 128, "vocab_min_freq": 2, "vocab_cap": 30000, "padding_handling": "right-padded sequences with global max pooling", "optimizer": "AdamW", "lr": 0.001, "weight_decay": 0.0001, "batch_size": 128, "max_epochs": 5, "early_stop_patience": 2, "best_epoch": 4, "validation_macro_f1": 0.8499437570303712, "class_weighting": "none; training split label share is near-balanced"}}
+NEURAL_EPOCH 3 BiLSTM 1 val_macro_f1 0.80366
+NEURAL_EPOCH 3 BiLSTM 2 val_macro_f1 0.83194
+NEURAL_EPOCH 3 BiLSTM 3 val_macro_f1 0.84729
+NEURAL_EPOCH 3 BiLSTM 4 val_macro_f1 0.86811
+NEURAL_EPOCH 3 BiLSTM 5 val_macro_f1 0.85331
+RESULT 3 BiLSTM_random_embeddings {"macro_f1": 0.8387029434277364, "label1_f1": 0.8202630297126157, "accuracy": 0.8408110440034513, "seconds": 35.9, "params": {"embedding_dim": 100, "max_length": 128, "vocab_min_freq": 2, "vocab_cap": 30000, "padding_handling": "packed variable-length sequences; masked mean pooling", "optimizer": "AdamW", "lr": 0.001, "weight_decay": 0.0001, "batch_size": 128, "max_epochs": 5, "early_stop_patience": 2, "best_epoch": 4, "validation_macro_f1": 0.868111061649105, "class_weighting": "none; training split label share is near-balanced"}}
+NEURAL_EPOCH 4 TextCNN 1 val_macro_f1 0.78331
+NEURAL_EPOCH 4 TextCNN 2 val_macro_f1 0.82006
+NEURAL_EPOCH 4 TextCNN 3 val_macro_f1 0.84288
+NEURAL_EPOCH 4 TextCNN 4 val_macro_f1 0.84382
+NEURAL_EPOCH 4 TextCNN 5 val_macro_f1 0.85306
+RESULT 4 TextCNN_random_embeddings {"macro_f1": 0.8433464463855624, "label1_f1": 0.8230044620723848, "accuracy": 0.8459879206212252, "seconds": 43.5, "params": {"embedding_dim": 100, "max_length": 128, "vocab_min_freq": 2, "vocab_cap": 30000, "padding_handling": "right-padded sequences with global max pooling", "optimizer": "AdamW", "lr": 0.001, "weight_decay": 0.0001, "batch_size": 128, "max_epochs": 5, "early_stop_patience": 2, "best_epoch": 5, "validation_macro_f1": 0.8530639253219898, "class_weighting": "none; training split label share is near-balanced"}}
+NEURAL_EPOCH 4 BiLSTM 1 val_macro_f1 0.78702
+NEURAL_EPOCH 4 BiLSTM 2 val_macro_f1 0.83946
+NEURAL_EPOCH 4 BiLSTM 3 val_macro_f1 0.85946
+NEURAL_EPOCH 4 BiLSTM 4 val_macro_f1 0.86817
+NEURAL_EPOCH 4 BiLSTM 5 val_macro_f1 0.85588
+RESULT 4 BiLSTM_random_embeddings {"macro_f1": 0.8573099415204678, "label1_f1": 0.8421052631578947, "accuracy": 0.8589301121656601, "seconds": 36.0, "params": {"embedding_dim": 100, "max_length": 128, "vocab_min_freq": 2, "vocab_cap": 30000, "padding_handling": "packed variable-length sequences; masked mean pooling", "optimizer": "AdamW", "lr": 0.001, "weight_decay": 0.0001, "batch_size": 128, "max_epochs": 5, "early_stop_patience": 2, "best_epoch": 4, "validation_macro_f1": 0.8681717589739074, "class_weighting": "none; training split label share is near-balanced"}}
+ENCODER_PROGRESS MARBERT_frozen_LinearSVC 20/182 seconds 186.0
+ENCODER_PROGRESS MARBERT_frozen_LinearSVC 40/182 seconds 388.6
+ENCODER_PROGRESS MARBERT_frozen_LinearSVC 60/182 seconds 583.1
+ENCODER_PROGRESS MARBERT_frozen_LinearSVC 80/182 seconds 767.8
+ENCODER_PROGRESS MARBERT_frozen_LinearSVC 100/182 seconds 955.9
+ENCODER_PROGRESS MARBERT_frozen_LinearSVC 120/182 seconds 1124.8
+ENCODER_PROGRESS MARBERT_frozen_LinearSVC 140/182 seconds 1307.6
+ENCODER_PROGRESS MARBERT_frozen_LinearSVC 160/182 seconds 1500.5
+ENCODER_PROGRESS MARBERT_frozen_LinearSVC 180/182 seconds 1700.1
+ENCODER_PROGRESS MARBERT_frozen_LinearSVC 182/182 seconds 1706.6
+ENCODER_DONE MARBERT_frozen_LinearSVC (11590, 768) seconds 1706.7
+RESULT 0 MARBERT_frozen_LinearSVC {"macro_f1": 0.8284207982114263, "label1_f1": 0.807843137254902, "accuracy": 0.8308886971527178, "seconds": 1.2, "params": {"head": "LinearSVC", "C": 8.0, "class_weight": null, "max_length": 128, "pooling": "masked mean final hidden states excluding special/pad", "validation_macro_f1": 0.8261768978032968, "encoder_frozen": true}}
+RESULT 1 MARBERT_frozen_LinearSVC {"macro_f1": 0.8424442439009603, "label1_f1": 0.8255195746737555, "accuracy": 0.8442622950819673, "seconds": 1.2, "params": {"head": "LinearSVC", "C": 8.0, "class_weight": null, "max_length": 128, "pooling": "masked mean final hidden states excluding special/pad", "validation_macro_f1": 0.8420985466146756, "encoder_frozen": true}}
+RESULT 2 MARBERT_frozen_LinearSVC {"macro_f1": 0.8445118478013215, "label1_f1": 0.831766917293233, "accuracy": 0.8455565142364107, "seconds": 1.1, "params": {"head": "LinearSVC", "C": 8.0, "class_weight": "balanced", "max_length": 128, "pooling": "masked mean final hidden states excluding special/pad", "validation_macro_f1": 0.8462389965486972, "encoder_frozen": true}}
+RESULT 3 MARBERT_frozen_LinearSVC {"macro_f1": 0.8246598732545127, "label1_f1": 0.7993951612903226, "accuracy": 0.8283002588438308, "seconds": 1.1, "params": {"head": "LinearSVC", "C": 8.0, "class_weight": null, "max_length": 128, "pooling": "masked mean final hidden states excluding special/pad", "validation_macro_f1": 0.8610868501853457, "encoder_frozen": true}}
+RESULT 4 MARBERT_frozen_LinearSVC {"macro_f1": 0.8453089957790783, "label1_f1": 0.8260226712666338, "accuracy": 0.8477135461604832, "seconds": 1.2, "params": {"head": "LinearSVC", "C": 8.0, "class_weight": null, "max_length": 128, "pooling": "masked mean final hidden states excluding special/pad", "validation_macro_f1": 0.8522570077090992, "encoder_frozen": true}}
+RESULT 5 MARBERT_frozen_LinearSVC {"macro_f1": 0.8300530387533309, "label1_f1": 0.8139392704299979, "accuracy": 0.831580889134846, "seconds": 0.5, "params": {"head": "LinearSVC", "C": 8.0, "class_weight": "balanced", "max_length": 128, "pooling": "masked mean final hidden states excluding special/pad", "validation_macro_f1": 0.8416988416988417, "encoder_frozen": true}}
+RESULT 6 MARBERT_frozen_LinearSVC {"macro_f1": 0.8302787743088819, "label1_f1": 0.8060821484992101, "accuracy": 0.8337284117846258, "seconds": 0.7, "params": {"head": "LinearSVC", "C": 8.0, "class_weight": null, "max_length": 128, "pooling": "masked mean final hidden states excluding special/pad", "validation_macro_f1": 0.8116331672152852, "encoder_frozen": true}}
+ENCODER_PROGRESS XLMR_frozen_LinearSVC 20/182 seconds 182.6
+ENCODER_PROGRESS XLMR_frozen_LinearSVC 40/182 seconds 339.7
+ENCODER_PROGRESS XLMR_frozen_LinearSVC 60/182 seconds 501.5
+ENCODER_PROGRESS XLMR_frozen_LinearSVC 80/182 seconds 668.8
+ENCODER_PROGRESS XLMR_frozen_LinearSVC 100/182 seconds 843.9
+ENCODER_PROGRESS XLMR_frozen_LinearSVC 120/182 seconds 1013.3
+ENCODER_PROGRESS XLMR_frozen_LinearSVC 140/182 seconds 1176.3
+ENCODER_PROGRESS XLMR_frozen_LinearSVC 160/182 seconds 1332.9
+ENCODER_PROGRESS XLMR_frozen_LinearSVC 180/182 seconds 1512.3
+ENCODER_PROGRESS XLMR_frozen_LinearSVC 182/182 seconds 1518.4
+ENCODER_DONE XLMR_frozen_LinearSVC (11590, 768) seconds 1518.4
+RESULT 0 XLMR_frozen_LinearSVC {"macro_f1": 0.8378620803159974, "label1_f1": 0.826530612244898, "accuracy": 0.8386540120793787, "seconds": 1.1, "params": {"head": "LinearSVC", "C": 8.0, "class_weight": "balanced", "max_length": 128, "pooling": "masked mean final hidden states excluding special/pad", "validation_macro_f1": 0.8590654205607476, "encoder_frozen": true}}
+RESULT 1 XLMR_frozen_LinearSVC {"macro_f1": 0.8596829948227798, "label1_f1": 0.848, "accuracy": 0.860655737704918, "seconds": 1.1, "params": {"head": "LinearSVC", "C": 8.0, "class_weight": "balanced", "max_length": 128, "pooling": "masked mean final hidden states excluding special/pad", "validation_macro_f1": 0.8498811371447594, "encoder_frozen": true}}
+RESULT 2 XLMR_frozen_LinearSVC {"macro_f1": 0.854003630564222, "label1_f1": 0.8416588124410933, "accuracy": 0.8550474547023296, "seconds": 1.1, "params": {"head": "LinearSVC", "C": 8.0, "class_weight": "balanced", "max_length": 128, "pooling": "masked mean final hidden states excluding special/pad", "validation_macro_f1": 0.864872354916743, "encoder_frozen": true}}
+RESULT 3 XLMR_frozen_LinearSVC {"macro_f1": 0.8416272011231474, "label1_f1": 0.821198613174839, "accuracy": 0.8442622950819673, "seconds": 1.1, "params": {"head": "LinearSVC", "C": 4.0, "class_weight": null, "max_length": 128, "pooling": "masked mean final hidden states excluding special/pad", "validation_macro_f1": 0.8582007099367639, "encoder_frozen": true}}
+RESULT 4 XLMR_frozen_LinearSVC {"macro_f1": 0.8545818380553942, "label1_f1": 0.8385845855550169, "accuracy": 0.8563416738567731, "seconds": 1.2, "params": {"head": "LinearSVC", "C": 8.0, "class_weight": null, "max_length": 128, "pooling": "masked mean final hidden states excluding special/pad", "validation_macro_f1": 0.8659310791970242, "encoder_frozen": true}}
+RESULT 5 XLMR_frozen_LinearSVC {"macro_f1": 0.8435939786099704, "label1_f1": 0.8258789265654254, "accuracy": 0.8456004427227449, "seconds": 0.6, "params": {"head": "LinearSVC", "C": 8.0, "class_weight": null, "max_length": 128, "pooling": "masked mean final hidden states excluding special/pad", "validation_macro_f1": 0.844375431331953, "encoder_frozen": true}}
+RESULT 6 XLMR_frozen_LinearSVC {"macro_f1": 0.8470031208921236, "label1_f1": 0.8269005847953217, "accuracy": 0.8496444293938368, "seconds": 0.7, "params": {"head": "LinearSVC", "C": 8.0, "class_weight": null, "max_length": 128, "pooling": "masked mean final hidden states excluding special/pad", "validation_macro_f1": 0.8363805392004957, "encoder_frozen": true}}
+DONE /home/ubuntu/manuscript_revision/expanded_study/final_results/seed_13 models 13 elapsed_seconds 4391.3
