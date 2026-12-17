@@ -55,6 +55,13 @@ Fine-tuned XLM-R is the only model that beats both lexical references in every s
 (Holm-adjusted p = 0.0030). Tokenizer fertility on Latin-script posts orders the encoders
 exactly as their scores do (XLM-R 1.44 subwords/word … CAMeLBERT-DA 3.28).
 
+**Robustness checks (seed 13, same folds).** A learning-rate search (1e-5 / 2e-5 / 3e-5, up to 6 epochs,
+selected per fold on inner validation) leaves the conclusions unchanged: XLM-R 0.9045 vs 0.9048 at 2e-5
+(Holm p = 1.00), still +0.0223 over the hybrid (Holm p = 0.0008). A few-shot **Llama 3.2 3B** baseline
+(8 examples per fold, Ollama, temperature 0) reaches only **0.7305** macro-F1, 0.146–0.174 below every
+trained model (Holm p = 0.0006). Files: [`results/lr_search/`](./results/lr_search/),
+[`results/llm_fewshot/`](./results/llm_fewshot/).
+
 ---
 
 ## 2. Repository structure
@@ -139,7 +146,7 @@ validation partition. `folds/grouped_folds.csv` stores the result
 | Table 9 paired tests vs both references, Table 10, script routing | `python analysis/paired_tests_finetuned.py` |
 | Table 11 (tokenizer coverage) | `python analysis/tokenizer_coverage.py` |
 | Learning-rate search | `code/run_lr_search.bat`, or `finetune_grouped_cv.py --seeds 13 --max-epochs 6 --lr 1e-5 --tag lr1e-5` (and 3e-5) |
-| Few-shot LLM baseline | `code/run_llm_fewshot.bat`, or `python code/fewshot_llm.py --model qwen2.5:3b` with Ollama running |
+| Few-shot LLM baseline | `code/run_llm_fewshot.bat`, or `python code/fewshot_llm.py --model llama3.2:3b` with Ollama running |
 
 Fine-tuning is resumable: each finished (model, seed, fold) is saved before the next
 starts, so an interrupted run continues where it stopped.
