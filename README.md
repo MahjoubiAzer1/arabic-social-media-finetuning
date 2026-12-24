@@ -1,16 +1,20 @@
-# Beyond Frozen Encoders: Fine-Tuning Arabic and Multilingual Transformers on Tunisian Arabic and Arabizi Social Media
+# TuniFrag
 
-Code, fold definitions, predictions and result tables for the paper of the same title.
-The paper is page-limited; this repository holds the full experimental detail.
+**TuniFrag: A Benchmark of Subword Tokenizer Fragmentation Effects in Fine-Tuned Transformer Encoders for North African Arabizi**
+
+TuniFrag couples 11,590 Tunisian social-media posts (62.5% Arabizi / Latin script, 35.8% Arabic script) with a
+leakage-controlled evaluation protocol, and compares **18 systems** on identical exact-text-grouped folds.
+This repository holds the labels' documentation, fold assignments, out-of-fold predictions, result tables and code.
 
 **Authors / contact:** Mahjoubi Azer (mahjoubiazer@gmail.com) · Samawel Jaballi, LaBRI, University of Bordeaux (samawel.jaballi@u-bordeaux.fr)
 
 ## Dataset and labels
 
 - Raw merged dataset provided by **Samawel Jaballi** (LaBRI, University of Bordeaux).
-- `label_binary`: `0` = reliable / positive / satisfied statement (non-complaint); `1` = misinformation /
-  negative complaint / accusation / dissatisfaction statement. The term "misinformation" is the dataset's
-  label name under the study's operational mapping, not independent fact-checking.
+- `label_binary`: `0` = reliable / positive / satisfied statement (non-complaint); `1` = **negative claim**
+  (misinformation, complaint, accusation or dissatisfaction). Without external evidence a false negative claim
+  cannot be told apart from a justified complaint, so the scheme groups them; the original codebook label name
+  "misinformation" is kept in the files, but the task is not independent fact-checking.
 - Labels were pre-labelled locally with Ollama. Four candidates were compared (Llama 3.1 8B, Llama 3.1 70B,
   Jais 13B, Qwen 2.5 7B); **Qwen 2.5 7B** performed best and was retained. Its raw agreement with the final
   labels was **93.6%**; the remaining **6.4%** were corrected. Mahjoubi Azer and Samawel Jaballi each reviewed every post independently;
@@ -58,9 +62,12 @@ exactly as their scores do (XLM-R 1.44 subwords/word … CAMeLBERT-DA 3.28).
 **Robustness checks (seed 13, same folds).** A learning-rate search (1e-5 / 2e-5 / 3e-5, up to 6 epochs,
 selected per fold on inner validation) leaves the conclusions unchanged: XLM-R 0.9045 vs 0.9048 at 2e-5
 (Holm p = 1.00), still +0.0223 over the hybrid (Holm p = 0.0008). A few-shot **Llama 3.2 3B** baseline
-(8 examples per fold, Ollama, temperature 0) reaches only **0.7305** macro-F1, 0.146–0.174 below every
-trained model (Holm p = 0.0006). Files: [`results/lr_search/`](./results/lr_search/),
-[`results/llm_fewshot/`](./results/llm_fewshot/).
+(8 examples per fold, Ollama, temperature 0) reaches only **0.7305** macro-F1, below every trained system (three-seed means 0.8370–0.9026; on the
+same seed-13 folds it is 0.1743 below XLM-R, 0.1516 below word+char and 0.1462 below char 3–5 fixed,
+Holm p = 0.0006). Files: [`results/lr_search/`](./results/lr_search/),
+[`results/llm_fewshot/`](./results/llm_fewshot/). Values in the article that are not in the other result
+files (fine-tuned paired tests, scores by script, tokenizer coverage, routing, error overlap, per-tag script
+shares) are in [`results/analysis/`](./results/analysis/).
 
 ---
 
@@ -173,8 +180,8 @@ limitations section and `DATASHEET.md`.
 ## 7. Citation
 
 ```bibtex
-@misc{azer2026beyondfrozen,
-  title        = {Beyond Frozen Encoders: Fine-Tuning Arabic and Multilingual Transformers on Tunisian Arabic and Arabizi Social Media},
+@misc{azer2026tunifrag,
+  title        = {TuniFrag: A Benchmark of Subword Tokenizer Fragmentation Effects in Fine-Tuned Transformer Encoders for North African Arabizi},
   author       = {Azer, Mahjoubi and Jaballi, Samawel},
   year         = {2026},
   howpublished = {GitHub repository},

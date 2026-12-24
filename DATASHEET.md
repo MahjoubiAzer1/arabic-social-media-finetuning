@@ -1,12 +1,12 @@
-# Datasheet for `modeling_progress.csv`
+# Datasheet for TuniFrag (`modeling_progress.csv`)
 
 ## Motivation
 - **Purpose:** Comparative benchmark of Arabic, Tunisian Arabic, and Arabizi social-media classifiers under grouped five-fold cross-validation.
 - **Target (`label_binary`):** File-supplied binary label mapped as:
   - `0` = reliable / positive / satisfied statement (non-complaint);
-  - `1` = misinformation / negative complaint / accusation / dissatisfaction statement.
+  - `1` = **negative claim**: misinformation, complaint, accusation or dissatisfaction (codebook label name: "misinformation").
   - Records with empty `label_binary` (`not_applicable`, `ambiguous`) are excluded from the binary modeling sample.
-- **Scope:** The endpoint is prediction of the **file-supplied `label_binary`**. It is not independent external fact-checking. The term “misinformation” refers only to the dataset label name and the study’s operational mapping.
+- **Scope:** The endpoint is prediction of the **file-supplied `label_binary`**. It is not independent external fact-checking. The paper calls label 1 a "negative claim": without external evidence a false negative claim cannot be told apart from a justified complaint, so the scheme groups them. "Misinformation" is kept only as the codebook label name.
 
 ## Composition
 - **Original file:** 60,000 rows across 10 recorded `source_dataset` tags (`CTAB`, `TD_Multi`, `TSAC`, `TUNIZI`, `CSTA`, `TArC`, `PoliTun`, `BOUTEF`, `hatetune.tn`, `bully.tn`).
