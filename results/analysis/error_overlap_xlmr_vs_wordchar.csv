@@ -1,0 +1,4 @@
+seed,errors_wordchar,errors_xlmr,both_wrong,only_wordchar,only_xlmr,oracle_accuracy,fpr_xlmr,fnr_xlmr,fpr_wordchar,fnr_wordchar
+13,1352,1089,780,572,309,0.9327,0.0819,0.109,0.1122,0.1222
+29,1340,1117,756,584,361,0.9348,0.0861,0.1092,0.1144,0.1171
+47,1339,1135,774,565,361,0.9332,0.0771,0.1239,0.1185,0.1119
